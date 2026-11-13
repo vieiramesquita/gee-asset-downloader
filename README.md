@@ -92,7 +92,7 @@ If any region fails, the CLI lists the failures at the end and exits with code 1
 
 ## Notes
 
-- **MapBiomas Landsat** is stored as int32 with positive values only: use `--dtype uint32`.
+- **MapBiomas Landsat** is stored with positive values only: use `--dtype uint32`.
 - Without `--bbox`/`--geojson`, the CLI uses the asset's full footprint (can be very large).
 - In projected CRS, xee names dimensions `X`/`Y`; in EPSG:4326 it uses `lon`/`lat`. The CLI handles both.
 - The bbox is snapped to the pixel grid to avoid sub-pixel shifts between neighboring patches.
