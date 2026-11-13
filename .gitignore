@@ -1,0 +1,9 @@
+.env
+secrets/
+*.json
+!package.json
+downloads/
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+

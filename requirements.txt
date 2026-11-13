@@ -1,0 +1,8 @@
+earthengine-api
+xee
+xarray
+rioxarray
+dask[distributed]
+pyproj
+python-dotenv
+typer
