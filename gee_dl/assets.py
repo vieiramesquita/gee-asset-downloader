@@ -62,7 +62,6 @@ def load_asset(asset_id: str, filters=(), bands: Optional[Sequence[str]] = None)
         img = img.select(list(bands))
     return LoadedAsset(image=img, ref_projection=ref_proj, kind=kind)
 
-
 def resolve_projection(ref: ee.Projection, crs: Optional[str], scale: Optional[float]) -> ee.Projection:
     """Export projection. Without --crs/--scale, use the asset's native one."""
     base = ee.Projection(crs) if crs else ref
@@ -72,7 +71,6 @@ def resolve_projection(ref: ee.Projection, crs: Optional[str], scale: Optional[f
 
 
 def list_assets(parent: str) -> List[dict]:
-    """List child assets of a folder/collection (with pagination)."""
     results, token = [], None
     while True:
         req = {"parent": parent}

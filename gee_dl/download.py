@@ -66,6 +66,7 @@ def export_region(
     dtype: str = "auto",
     chunk: int = 512,
     nodata: Optional[float] = None,
+    aligned: bool = False,
     retries: int = 3,
     wait_time: float = 2.0,
 ) -> Path:
