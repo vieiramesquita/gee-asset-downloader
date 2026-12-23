@@ -13,8 +13,9 @@ class AssetError(RuntimeError):
 @dataclass
 class LoadedAsset:
     image: ee.Image
-    ref_projection: ee.Projection  # "real" projection of an asset image (not the one from mosaic())
+    ref_projection: ee.Projection  # native projection of an asset image (not the one from mosaic())
     kind: str
+    band_names: List[str]
 
 
 def _coerce(value: str) -> Union[int, float, str]:
@@ -53,14 +54,19 @@ def load_asset(asset_id: str, filters=(), bands: Optional[Sequence[str]] = None)
         col = ee.ImageCollection(asset_id)
         for key, value in filters:
             col = col.filter(ee.Filter.eq(key, value))
-        ref_proj = col.first().select(0).projection()
+        first = col.first()
+        ref_proj = first.select(0).projection()
         img = col.mosaic()
     else:
-        raise AssetError(f"Asset type unsupported: {kind} (only EE.IMAGE or EE.IMAGE_COLLECTION).")
+        raise AssetError(f"Asset type unsupported: {kind} (only IMAGE or IMAGE_COLLECTION).")
 
     if bands:
-        img = img.select(list(bands))
-    return LoadedAsset(image=img, ref_projection=ref_proj, kind=kind)
+        band_list = list(bands)
+        img = img.select(band_list)
+    else:
+        band_list = img.bandNames().getInfo()
+    return LoadedAsset(image=img, ref_projection=ref_proj, kind=kind, band_names=band_list)
+
 
 def resolve_projection(ref: ee.Projection, crs: Optional[str], scale: Optional[float]) -> ee.Projection:
     """Export projection. Without --crs/--scale, use the asset's native one."""

@@ -1,8 +1,12 @@
-earthengine-api
-xee
-xarray
+earthengine-api>=1.6.12
+xee>=0.1.0
+xarray>=2025.1
 rioxarray
-dask[distributed]
+rasterio
+affine
+numpy
 pyproj
+shapely
+dask
 python-dotenv
 typer
